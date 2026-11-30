@@ -7,7 +7,6 @@
 //import necessary items
 package files;
 
-import java.awt.*;
 import hsa2.GraphicsConsole;
 import java.lang.Math;
 
