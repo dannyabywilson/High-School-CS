@@ -1,3 +1,9 @@
+/*
+Name: Daniel
+Date: Friday December 11
+Title: Palindrome
+Description: This program reads a list of words from a text file and determines which ones are palindromes.
+ */
 import java.io.*;
 
 public class Palindrome {

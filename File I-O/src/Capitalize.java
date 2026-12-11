@@ -1,3 +1,9 @@
+/*
+Name: Daniel
+Date: Friday December 11
+Title: Capitalize
+Description: This program reads a list of words from a text file, converts them to uppercase, and writes the uppercase words to a new text file.
+ */
 import java.io.*;
 
 public class Capitalize {

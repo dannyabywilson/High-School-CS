@@ -1,3 +1,9 @@
+/*
+Name: Daniel
+Date: Friday December 11
+Title: NameReader
+Description: This program reads a list of names from a text file and allows the user to interact with the data.
+ */
 import java.io.*;
 import java.util.Scanner;
 

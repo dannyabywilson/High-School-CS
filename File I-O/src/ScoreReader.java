@@ -1,3 +1,9 @@
+/*
+Name: Daniel
+Date: Friday December 11
+Title: ScoreReader
+Description: This program reads scores from a text file and determines the highest and lowest performers.
+ */
 import java.io.*;
 import java.util.Scanner;
 
