@@ -7,6 +7,8 @@ Description: This program reads a list of names from a text file and allows the 
 import java.io.*;
 import java.util.Scanner;
 
+//REMEMBER: You must have a file called wordList.txt in the largest directory for it to work.
+
 public class NameReader {
 
     public static void main(String[] args) throws Exception {

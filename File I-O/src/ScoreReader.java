@@ -7,6 +7,8 @@ Description: This program reads scores from a text file and determines the highe
 import java.io.*;
 import java.util.Scanner;
 
+//REMEMBER: You must have a file called wordList.txt in the largest directory for it to work.
+
 public class ScoreReader {
 
     public static void main(String[] args) throws Exception {

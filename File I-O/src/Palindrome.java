@@ -6,6 +6,8 @@ Description: This program reads a list of words from a text file and determines 
  */
 import java.io.*;
 
+//REMEMBER: You must have a file called wordList.txt in the largest directory for it to work.
+
 public class Palindrome {
 
     public static void main(String[] args) throws Exception {

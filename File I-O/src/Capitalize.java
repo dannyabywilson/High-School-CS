@@ -6,6 +6,7 @@ Description: This program reads a list of words from a text file, converts them 
  */
 import java.io.*;
 
+//REMEMBER: You must have a file called wordList.txt in the largest directory for it to work.
 public class Capitalize {
 
 

@@ -37,9 +37,11 @@ public class ArraysProject {
 					String[] parts = line.split(",");
 				}
 			}
-		}
+		} catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
 
-		while (true) {
+        while (true) {
 			synchronized (gc) {
 				gc.clear();
 				gc.println("Inventory: ");

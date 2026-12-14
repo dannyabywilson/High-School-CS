@@ -1,26 +1,42 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.PrintWriter;
-
+/**
+ * MyMethods is a collection of reusable static helper methods
+ * (math, geometry, string and finance utilities) that can be
+ * used in later assignments and projects.
+ *
+ * @author  Daniel Wilson
+ * @version 1.0
+ */
 public class MyMethods {
 
-
+    /**
+     * Calculates the integer average of the integers in an array.
+     * Uses integer division, so any fractional part is discarded.
+     *
+     * @param a an array of integers (must not be null or empty)
+     * @return an integer representing the average of the contents of the array
+     * @throws IllegalArgumentException if a is null or empty
+     */
     public static int average(int[] a) {
         if (a == null || a.length == 0) {
-            return 0;
+            throw new IllegalArgumentException("Array must contain at least one element");
         }
-        long sum = 0; // long avoids overflow with large values
+        long sum = 0; // long avoids overflow when summing large ints
         for (int i = 0; i < a.length; i++) {
             sum += a[i];
         }
         return (int) (sum / a.length);
     }
 
-
+    /**
+     * Calculates the average of the double values in an array.
+     *
+     * @param a an array of doubles (must not be null or empty)
+     * @return a double representing the average of the contents of the array
+     * @throws IllegalArgumentException if a is null or empty
+     */
     public static double average(double[] a) {
         if (a == null || a.length == 0) {
-            return 0;
+            throw new IllegalArgumentException("Array must contain at least one element");
         }
         double sum = 0;
         for (int i = 0; i < a.length; i++) {
@@ -29,11 +45,13 @@ public class MyMethods {
         return sum / a.length;
     }
 
-
+    /**
+     * Reverses the characters of a string.
+     *
+     * @param s a string to be reversed
+     * @return a string that is the reverse of s
+     */
     public static String reverse(String s) {
-        if (s == null) {
-            return null;
-        }
         String result = "";
         for (int i = s.length() - 1; i >= 0; i--) {
             result += s.charAt(i);
@@ -41,10 +59,17 @@ public class MyMethods {
         return result;
     }
 
-
+    /**
+     * Calculates the factorial of a non-negative integer.
+     * The result fits in an int only for values 0 through 12.
+     *
+     * @param i an integer (0 to 12) to have its factorial calculated
+     * @return an integer representing the factorial of i
+     * @throws IllegalArgumentException if i is negative or greater than 12
+     */
     public static int factorial(int i) {
         if (i < 0 || i > 12) {
-            return -1;
+            throw new IllegalArgumentException("i must be between 0 and 12 inclusive");
         }
         int result = 1;
         for (int k = 2; k <= i; k++) {
@@ -53,107 +78,28 @@ public class MyMethods {
         return result;
     }
 
-
+    /**
+     * Calculates the future value of a present value with compound interest,
+     * using FV = PV * (1 + i)^n.
+     *
+     * @param PV the present value amount on which interest is calculated
+     * @param i  the interest rate per period as a decimal (e.g. 0.05 for 5%)
+     * @param n  the number of interest compounding periods
+     * @return a double representing the future amount after interest is applied
+     */
     public static double interest(double PV, double i, int n) {
-        return PV * Math.pow(1 + i, n);
+        return PV*Math.pow(1+i, n);
     }
 
-    public static String[] readArrayFromFile(String fileName) {
-        String[] temp = new String[10000]; // arbitrarily large temporary array
-        int count = 0;
-
-        try (BufferedReader in = new BufferedReader(new FileReader(fileName))) {
-            String line = in.readLine();
-            while (line != null && count < temp.length) {
-                temp[count] = line;
-                count++;
-                line = in.readLine();
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + fileName);
-            return new String[0];
-        }
-
-        String[] result = new String[count];
-        for (int i = 0; i < count; i++) {
-            result[i] = temp[i];
-        }
-        return result;
-    }
-
-    public static void writeArrayFile(String fileName, String[] A, int num) {
-        if (A == null) {
-            return;
-        }
-        int limit = Math.min(num, A.length);
-        try (PrintWriter out = new PrintWriter(fileName)) {
-            for (int i = 0; i < limit; i++) {
-                out.println(A[i]);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not write file: " + fileName);
-        }
-    }
-
-    public static void sortAscending(int[] A) {
-        for (int i = 0; i < A.length - 1; i++) {
-            int min = i;
-            for (int j = i + 1; j < A.length; j++) {
-                if (A[j] < A[min]) {
-                    min = j;
-                }
-            }
-            int temp = A[i];
-            A[i] = A[min];
-            A[min] = temp;
-        }
-    }
-
-    public static void sortDescending(int[] A) {
-        for (int i = 0; i < A.length - 1; i++) {
-            int max = i;
-            for (int j = i + 1; j < A.length; j++) {
-                if (A[j] > A[max]) {
-                    max = j;
-                }
-            }
-            int temp = A[i];
-            A[i] = A[max];
-            A[max] = temp;
-        }
-    }
-
-    public static void sortAscending(String[] S) {
-        for (int i = 0; i < S.length - 1; i++) {
-            int min = i;
-            for (int j = i + 1; j < S.length; j++) {
-                if (S[j].compareToIgnoreCase(S[min]) < 0) {
-                    min = j;
-                }
-            }
-            String temp = S[i];
-            S[i] = S[min];
-            S[min] = temp;
-        }
-    }
-
-    public static void sortDescending(String[] S) {
-        for (int i = 0; i < S.length - 1; i++) {
-            int max = i;
-            for (int j = i + 1; j < S.length; j++) {
-                if (S[j].compareToIgnoreCase(S[max]) > 0) {
-                    max = j;
-                }
-            }
-            String temp = S[i];
-            S[i] = S[max];
-            S[max] = temp;
-        }
-    }
+    /**
+     * Determines whether a string is a palindrome. Case, spaces and
+     * punctuation are ignored, so "A man, a plan, a canal: Panama" is a palindrome.
+     *
+     * @param s a String to be checked for palindrome status
+     * @return true if s is a palindrome, false otherwise
+     */
     public static boolean palindromeChecker(String s) {
-        if (s == null) {
-            return false;
-        }
+        // Build a cleaned version containing only lowercase letters and digits
         String cleaned = "";
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
@@ -161,70 +107,80 @@ public class MyMethods {
                 cleaned += Character.toLowerCase(c);
             }
         }
-        return cleaned.equals(reverse(cleaned));
+        // Compare characters from both ends moving inward
+        int left = 0;
+        int right = cleaned.length() - 1;
+        while (left < right) {
+            if (cleaned.charAt(left) != cleaned.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
     }
 
+    /**
+     * Calculates a percentage of an amount.
+     *
+     * @param amount  the initial amount
+     * @param percent the percent of amount to be calculated (e.g. 15 for 15%)
+     * @return a double representing the calculated percent of amount
+     */
     public static double percentFinder(double amount, double percent) {
-        return amount * percent / 100.0;
+        return amount*(percent/100);
     }
 
-    public static double afterTax(double price, double tax) {
-        return price + percentFinder(price, tax);
-    }
-
+    /**
+     * Calculates the area of a square.
+     *
+     * @param length a double representing the length of the side of the square
+     * @return a double representing the area of the square
+     */
     public static double areaSquare(double length) {
-        return length * length;
+        return length*length;
     }
 
+    /**
+     * Calculates the area of a circle.
+     *
+     * @param radius a double representing the radius of the circle
+     * @return a double representing the area of a circle with the specified radius
+     */
     public static double areaCircle(double radius) {
-        return Math.PI * radius * radius;
+        return Math.PI*radius*radius;
     }
 
-
+    /**
+     * Calculates the area of a triangle.
+     *
+     * @param base   a double representing the base of the triangle
+     * @param height a double representing the height of the triangle
+     * @return a double representing the area of the triangle
+     */
     public static double areaTriangle(double base, double height) {
-        return 0.5 * base * height;
+        return 0.5*base*height;
     }
 
-
+    /**
+     * Calculates the circumference of a circle.
+     *
+     * @param radius a double representing the radius of the circle
+     * @return a double representing the circumference of a circle with the specified radius
+     */
     public static double circumferenceCircle(double radius) {
-        return 2 * Math.PI * radius;
+        return 2*Math.PI*radius;
     }
 
-
-    public static int rootChecker(double A, double B, double C) {
-        if (A == 0) {
-            return (B == 0) ? 0 : 1;
-        }
-        double discriminant = B * B - 4 * A * C;
-        if (discriminant > 0) {
-            return 2;
-        } else if (discriminant == 0) {
-            return 1;
-        } else {
-            return 0;
-        }
-    }
-
-
-    public static double[] roots(double A, double B, double C) {
-        int count = rootChecker(A, B, C);
-        if (count == 0) {
-            return null;
-        }
-        if (A == 0) {
-            return new double[] { -C / B };
-        }
-        double discriminant = B * B - 4 * A * C;
-        if (count == 1) {
-            return new double[] { -B / (2 * A) };
-        }
-        double sqrt = Math.sqrt(discriminant);
-        return new double[] { (-B + sqrt) / (2 * A), (-B - sqrt) / (2 * A) };
-    }
-    
-
-    public static double dotProduct(double X1, double Y1, double Z1,
-                                    double X2, double Y2, double Z2) {
-        return X1 * X2 + Y1 * Y2 + Z1 * Z2;
+    /**
+     * Calculates the total price of an item after tax is applied.
+     * Reuses {@link #percentFinder(double, double)} to compute the tax amount.
+     *
+     * @param price a double representing the price of the item
+     * @param tax   a double representing the tax rate as a percent (e.g. 13 for 13% HST)
+     * @return a double representing the total price of the item after tax
+     */
+    public static double afterTax(double price, double tax) {
+        return price+(price*(tax/100));
     }
 }
